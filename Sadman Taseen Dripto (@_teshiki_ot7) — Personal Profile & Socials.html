@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadman Taseen Dripto (@_teshiki_ot7) — Personal Profile & Socials</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'fade-in-up': 'fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-7px)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.65);
+    }
+
+    body {
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .glass-card {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Interactive 3D Tilt Wrapper */
+    .tilt-wrapper {
+      perspective: 1100px;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    /* Cursor Spotlight Glow */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(99, 102, 241, 0.14),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-[#06080f] dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+  <!-- Interactive Particle Mesh Background Canvas -->
+  <canvas id="particle-canvas" class="fixed inset-0 w-full h-full pointer-events-none -z-10"></canvas>
+
+  <!-- Ambient Mesh Gradient Orbs -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+    <div class="absolute -top-36 left-1/4 w-[28rem] h-[28rem] bg-indigo-600/15 dark:bg-indigo-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute top-1/2 -right-32 w-[25rem] h-[25rem] bg-cyan-500/15 dark:bg-cyan-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-36 left-12 w-[26rem] h-[26rem] bg-violet-600/15 dark:bg-violet-600/20 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 pt-3 pb-2">
+    <nav class="max-w-5xl mx-auto glass-card bg-white/80 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl px-4 py-2.5 shadow-lg shadow-slate-900/5 dark:shadow-black/40 flex items-center justify-between gap-3">
+      
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-600 to-cyan-500 flex items-center justify-center text-white font-extrabold text-xs tracking-wider shadow-md shadow-indigo-500/25 shrink-0 group-hover:scale-105 transition-transform">
+          STD
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span id="nav-name" class="font-extrabold text-sm sm:text-base tracking-tight truncate">Sadman Taseen Dripto</span>
+            <span id="nav-alias" class="hidden sm:inline-block text-xs font-mono text-indigo-600 dark:text-indigo-400 font-semibold">@teshiki</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Personal Profile &amp; Socials</p>
+        </div>
+      </a>
+
+      <!-- Quick Section Jump Links -->
+      <div class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/70 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-xs font-semibold">
+        <a href="#socials" class="px-3 py-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700/80 transition-colors">Socials</a>
+        <a href="#about-bento" class="px-3 py-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700/80 transition-colors">Profile &amp; Academics</a>
+        <a href="#hobbies-interests" class="px-3 py-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700/80 transition-colors">Hobbies &amp; Interests</a>
+      </div>
+
+      <!-- Right Actions: Live BST Clock, Share & Theme Switcher -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Live Rajshahi (BST) Time Badge -->
+        <div title="Local Time in Rajshahi, Bangladesh (UTC+6)" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/70 text-xs font-mono text-slate-600 dark:text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span id="live-bst-clock">--:-- BST</span>
+        </div>
+
+        <!-- Copy Profile URL -->
+        <button id="share-profile-btn" title="Copy Page URL" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100/90 dark:bg-slate-800/90 hover:bg-slate-200/90 dark:hover:bg-slate-700/90 border border-slate-200/70 dark:border-slate-700/70 transition-colors">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 text-indigo-500"></i>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" title="Switch Theme" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100/90 dark:bg-slate-800/90 hover:bg-slate-200/90 dark:hover:bg-slate-700/90 border border-slate-200/70 dark:border-slate-700/70 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-600"></i>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-12">
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO / PERSONAL IDENTITY CARD                                    -->
+    <!-- =================================================================== -->
+    <section class="tilt-wrapper animate-fade-in-up">
+      <div id="hero-tilt-card" class="tilt-card spotlight-card glass-card bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-indigo-500/5">
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-6 sm:gap-8">
+          
+          <!-- Custom Geometric Monogram Emblem -->
+          <div class="relative shrink-0 animate-float">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl p-1 bg-gradient-to-tr from-indigo-500 via-violet-500 to-cyan-400 shadow-xl shadow-indigo-500/25">
+              <div class="w-full h-full rounded-[1.35rem] bg-slate-950 flex items-center justify-center relative overflow-hidden">
+                <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sadman Taseen Dripto Monogram">
+                  <defs>
+                    <linearGradient id="avatarGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#6366f1" />
+                      <stop offset="50%" stop-color="#a855f7" />
+                      <stop offset="100%" stop-color="#22d3ee" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="46" stroke="url(#avatarGrad)" stroke-width="2" stroke-dasharray="6 4" opacity="0.55" />
+                  <polygon points="60,16 98,38 98,82 60,104 22,82 22,38" stroke="url(#avatarGrad)" stroke-width="2.5" fill="rgba(99,102,241,0.08)" />
+                  <path d="M40 44H56C63.5 44 68 48.5 68 56C68 63.5 63.5 68 56 68H40V44Z" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" />
+                  <path d="M64 46H84M74 46V76" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="40" cy="76" r="2.5" fill="#a855f7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Name, Alias, Location & Personal Summary -->
+          <div class="flex-1 min-w-0">
+            <!-- Location & Student Pill -->
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-semibold mb-3">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-500"></i>
+              <span id="hero-location-pill">Current: Rajshahi • Hometown: Dinajpur, Rangpur</span>
+            </div>
+
+            <!-- Full Name & Alias -->
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+              <h1 id="hero-display-name" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Sadman Taseen Dripto
+              </h1>
+              <button id="copy-alias-btn" title="Click to copy alias" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-indigo-500/15 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 font-mono text-xs sm:text-sm font-bold transition-colors">
+                <span id="hero-alias-text">Teshi • Teshiki</span>
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Personal Intro Paragraph -->
+            <p id="hero-bio" class="mt-3.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+              Hey, I'm <strong class="text-slate-900 dark:text-white font-semibold">Sadman Taseen Dripto</strong> (also known online as <strong class="text-indigo-600 dark:text-indigo-400 font-semibold">Teshi / Teshiki</strong>). Originally from <strong class="text-slate-900 dark:text-white font-semibold">Dinajpur (Rangpur Division)</strong> and currently living in <strong class="text-slate-900 dark:text-white font-semibold">Rajshahi</strong>, I study <strong class="text-slate-900 dark:text-white font-semibold">Business Studies</strong> at <strong class="text-slate-900 dark:text-white font-semibold">Rajshahi Cantonment Public School and College</strong> (<span class="font-mono text-xs sm:text-sm text-cyan-600 dark:text-cyan-400">Form: Shimul • Roll: 432</span>).
+            </p>
+
+            <!-- Quick Personal Fact Pills -->
+            <div id="hero-quick-facts" class="mt-5 flex flex-wrap gap-2">
+              <!-- Rendered dynamically from PROFILE_CONFIG -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. SOCIAL MEDIA HANDLES HUB                                         -->
+    <!-- =================================================================== -->
+    <section id="socials" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-2">
+            <i data-lucide="at-sign" class="w-5 h-5 text-indigo-500"></i>
+            <span>Social Media &amp; Handles</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Click any card to visit or copy the exact handle in one tap.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400 hidden sm:inline">One-Click Copy Ready</span>
+      </div>
+
+      <div id="social-links-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Dynamically populated from PROFILE_CONFIG.socials -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. PERSONAL INFO & ACADEMICS BENTO GRID                             -->
+    <!-- =================================================================== -->
+    <section id="about-bento" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-2">
+            <i data-lucide="user-check" class="w-5 h-5 text-cyan-500"></i>
+            <span>Personal Info &amp; Academics</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Background, school details, and live stats.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="bento-filter-tabs" class="flex flex-wrap gap-1.5 bg-slate-200/70 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80">
+          <button data-filter="all" class="bento-tab active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all">
+            All
+          </button>
+          <button data-filter="bio" class="bento-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+            Personal Profile
+          </button>
+          <button data-filter="academics" class="bento-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+            Academics
+          </button>
+          <button data-filter="hobbies" class="bento-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+            Hobbies
+          </button>
+          <button data-filter="interests" class="bento-tab px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+            Interests
+          </button>
+        </div>
+      </div>
+
+      <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Card 1: Personal Profile & Live Age/Birthday Stats -->
+        <article data-category="bio" class="bento-card spotlight-card glass-card bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-6 shadow-xl flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                  <i data-lucide="fingerprint" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Personal Profile</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Location, Birth &amp; Quick Stats</p>
+                </div>
+              </div>
+              <span id="age-badge" class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold">19 Yrs Old</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 col-span-2">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Full Name</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5">Sadman Taseen Dripto</p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Current Location</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5 text-xs sm:text-sm">Rajshahi</p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Hometown</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5 text-xs sm:text-sm">Dinajpur, Rangpur</p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Date of Birth</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5 text-xs sm:text-sm">12th Feb, 2007</p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Height</span>
+                <p class="font-bold text-slate-900 dark:text-white mt-0.5 text-xs sm:text-sm">5'7" (170 cm)</p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Alias</span>
+                <p class="font-bold text-indigo-600 dark:text-indigo-400 mt-0.5 text-xs sm:text-sm">Teshi / Teshiki</p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Next Birthday</span>
+                <p id="birthday-countdown" class="font-mono font-bold text-cyan-600 dark:text-cyan-400 mt-0.5 text-xs sm:text-sm">Calculating...</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Education & College Info -->
+        <article data-category="academics" class="bento-card spotlight-card glass-card bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-6 shadow-xl flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Education</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Current College &amp; Alma Mater</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-bold">Business Studies</span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <!-- Current College -->
+              <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="font-bold text-slate-900 dark:text-white leading-snug">Rajshahi Cantonment Public School and College</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">Current</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">Class XI • Department of Business Studies</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-300 font-mono text-xs font-semibold">
+                    Form: Shimul
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-mono text-xs font-semibold">
+                    Roll: 432
+                  </span>
+                </div>
+              </div>
+
+              <!-- Previous School (No GPA) -->
+              <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="font-bold text-slate-900 dark:text-white leading-snug">Bangla Hili Pilot School and College</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-700/80 text-slate-600 dark:text-slate-300 shrink-0">Previous School</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Completed secondary schooling near Dinajpur before moving to Rajshahi.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Hobbies -->
+        <article id="hobbies-interests" data-category="hobbies" class="bento-card spotlight-card glass-card bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-6 shadow-xl transition-all duration-300">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Hobbies</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">How I unwind &amp; spend free time</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold">4 Hobbies</span>
+          </div>
+
+          <div id="hobbies-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <!-- Dynamically populated from PROFILE_CONFIG.hobbies -->
+          </div>
+        </article>
+
+        <!-- Card 4: Interests -->
+        <article data-category="interests" class="bento-card spotlight-card glass-card bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-6 shadow-xl transition-all duration-300">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Interests</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Things that keep me curious</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 font-mono text-xs font-bold">4 Interests</span>
+          </div>
+
+          <div id="interests-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <!-- Dynamically populated from PROFILE_CONFIG.interests -->
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Personal Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+      <span id="footer-name" class="font-bold text-slate-800 dark:text-slate-200">Sadman Taseen Dripto</span>
+      <span>•</span>
+      <span class="font-mono text-indigo-600 dark:text-indigo-400">@_teshiki_ot7</span>
+      <span>•</span>
+      <span>Rajshahi &amp; Dinajpur, Bangladesh</span>
+    </div>
+    <div>
+      Hosted on GitHub Pages • <span id="footer-year">2026</span>
+    </div>
+  </footer>
+
+  <!-- Non-Intrusive Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold border border-slate-700/50 dark:border-slate-200">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CENTRALIZED PROFILE CONFIGURATION                                     -->
+  <!-- Easily update any social URL or detail right here before pushing!     -->
+  <!-- ===================================================================== -->
+  <script>
+    const PROFILE_CONFIG = {
+      fullName: "Sadman Taseen Dripto",
+      alias: "Teshi • Teshiki",
+      primaryHandle: "@_teshiki_ot7",
+      dob: "2007-02-12", // 12th February, 2007
+      height: "5'7\"",
+      college: "Rajshahi Cantonment Public School and College",
+      department: "Business Studies",
+      form: "Shimul",
+      roll: "432",
+      previousSchool: "Bangla Hili Pilot School and College",
+      hometown: "Dinajpur, Rangpur Division",
+      currentLocation: "Rajshahi",
+      defaultTheme: "dark", // "dark" or "light"
+
+      quickFacts: [
+        "12th Feb, 2007",
+        "Height: 5'7\"",
+        "Current: Rajshahi",
+        "Hometown: Dinajpur, Rangpur",
+        "Form: Shimul • Roll: 432",
+        "Business Studies"
+      ],
+
+      hobbies: [
+        {
+          name: "Gaming",
+          icon: "gamepad-2",
+          color: "text-indigo-500",
+          note: "Casual & competitive sessions with friends"
+        },
+        {
+          name: "Watching Anime",
+          icon: "tv",
+          color: "text-pink-500",
+          note: "Action, drama, and binge-worthy series"
+        },
+        {
+          name: "Movies",
+          icon: "film",
+          color: "text-amber-500",
+          note: "Thrillers, sci-fi, and weekend watchlists"
+        },
+        {
+          name: "Music",
+          icon: "headphones",
+          color: "text-cyan-500",
+          note: "Curated playlists for late nights & study"
+        }
+      ],
+
+      interests: [
+        {
+          name: "Technology",
+          icon: "cpu",
+          color: "text-violet-500",
+          note: "Modern gadgets, software, and new tech"
+        },
+        {
+          name: "Computers",
+          icon: "monitor",
+          color: "text-sky-500",
+          note: "Setups, hardware specs, and digital tools"
+        },
+        {
+          name: "Creativity",
+          icon: "lightbulb",
+          color: "text-emerald-500",
+          note: "Ideas, aesthetics, and creative expression"
+        },
+        {
+          name: "Traveling",
+          icon: "compass",
+          color: "text-rose-500",
+          note: "Exploring new places and routes"
+        }
+      ],
+
+      socials: [
+        {
+          id: "instagram",
+          platform: "Instagram",
+          title: "Instagram",
+          handle: "@_teshiki_ot7",
+          subtitle: "instagram.com/_teshiki_ot7",
+          url: "https://instagram.com/_teshiki_ot7",
+          icon: "instagram",
+          accent: "from-purple-500 via-pink-500 to-amber-500",
+          badgeColor: "text-pink-500 bg-pink-500/10 border-pink-500/20",
+          hasExternalUrl: true
+        },
+        {
+          id: "discord",
+          platform: "Discord",
+          title: "Discord",
+          handle: "_zane97",
+          subtitle: "Add me on Discord — Copy username",
+          url: "https://discord.com/users/",
+          icon: "message-circle",
+          accent: "from-indigo-500 to-blue-600",
+          badgeColor: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+          hasExternalUrl: false
+        },
+        {
+          id: "twitter",
+          platform: "Twitter / X",
+          title: "Twitter / X",
+          handle: "@Teshiki31",
+          subtitle: "x.com/Teshiki31",
+          url: "https://x.com/Teshiki31",
+          icon: "twitter",
+          accent: "from-sky-500 to-slate-800",
+          badgeColor: "text-sky-400 bg-sky-500/10 border-sky-500/20",
+          hasExternalUrl: true
+        },
+        {
+          id: "facebook",
+          platform: "Facebook",
+          title: "Facebook",
+          handle: "Sadman Taseen Dripto",
+          subtitle: "Search or open profile on Facebook",
+          url: "https://www.facebook.com/search/top?q=Sadman%20Taseen%20Dripto", // <-- You can replace with your exact facebook.com/username URL anytime
+          icon: "facebook",
+          accent: "from-blue-600 to-blue-700",
+          badgeColor: "text-blue-400 bg-blue-500/10 border-blue-500/20",
+          hasExternalUrl: true
+        },
+        {
+          id: "github",
+          platform: "GitHub",
+          title: "GitHub",
+          handle: "Teshiki31",
+          subtitle: "github.com/Teshiki31",
+          url: "https://github.com/Teshiki31", // <-- Update if your GitHub username differs
+          icon: "github",
+          accent: "from-slate-600 to-slate-900",
+          badgeColor: "text-slate-400 bg-slate-500/10 border-slate-500/20",
+          hasExternalUrl: true
+        }
+      ]
+    };
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- DYNAMIC INTERACTIVITY, AGE/BIRTHDAY CALCULATOR, CLOCK & PARTICLE MESH -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+
+      function init() {
+        // Populate Identity & Hero Content
+        document.title = `${PROFILE_CONFIG.fullName} (${PROFILE_CONFIG.primaryHandle}) — Personal Profile & Socials`;
+        document.getElementById("nav-name").textContent = PROFILE_CONFIG.fullName;
+        document.getElementById("hero-display-name").textContent = PROFILE_CONFIG.fullName;
+        document.getElementById("hero-alias-text").textContent = PROFILE_CONFIG.alias;
+        document.getElementById("footer-name").textContent = PROFILE_CONFIG.fullName;
+        document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+        // Populate Quick Fact Pills
+        const factsContainer = document.getElementById("hero-quick-facts");
+        factsContainer.innerHTML = PROFILE_CONFIG.quickFacts
+          .map(
+            (fact) => `
+            <span class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-100/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              ${fact}
+            </span>
+          `
+          )
+          .join("");
+
+        // Render Social Handles
+        renderSocialCards();
+
+        // Render Hobbies & Interests Cards
+        renderHobbyInterestCards();
+
+        // Compute Age & Next Birthday Countdown (12th Feb, 2007)
+        updateAgeAndBirthday();
+
+        // Start Live Rajshahi (BST / UTC+6) Clock
+        updateBSTClock();
+        setInterval(updateBSTClock, 1000);
+
+        // Apply Saved or Default Theme
+        const savedTheme = localStorage.getItem("dripto-theme") || PROFILE_CONFIG.defaultTheme;
+        applyTheme(savedTheme);
+
+        // Initialize Visual Effects & Events
+        initHeroTilt();
+        initSpotlightCards();
+        initParticleBackground();
+        bindEvents();
+        lucide.createIcons();
+      }
+
+      /**
+       * Render Social Cards with One-Click Copy + External Link
+       */
+      function renderSocialCards() {
+        const grid = document.getElementById("social-links-grid");
+        grid.innerHTML = PROFILE_CONFIG.socials
+          .map((item) => {
+            const safeHandle = item.handle.replace(/'/g, "\\'");
+            const primaryAction = item.hasExternalUrl
+              ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0 flex-1">`
+              : `<button type="button" onclick="window.__copyText('${safeHandle}', 'Copied Discord handle: ${safeHandle}')" class="flex items-center gap-3.5 min-w-0 flex-1 text-left">`;
+
+            const primaryActionClose = item.hasExternalUrl ? `</a>` : `</button>`;
+
+            const externalButton = item.hasExternalUrl
+              ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" title="Open ${item.title}" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70 transition-colors" aria-label="Open ${item.title}">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>`
+              : "";
+
+            return `
+              <div class="spotlight-card glass-card bg-white/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-500/50 rounded-2xl p-4 shadow-lg transition-all duration-200 flex items-center justify-between gap-3 group">
+                ${primaryAction}
+                  <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                    <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        ${item.title}
+                      </h3>
+                      <span class="text-[11px] font-mono px-2 py-0.5 rounded-md border ${item.badgeColor} truncate hidden sm:inline-block">
+                        ${item.handle}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${item.subtitle}</p>
+                    <span class="text-[11px] font-mono text-indigo-500 sm:hidden block mt-0.5 truncate">${item.handle}</span>
+                  </div>
+                ${primaryActionClose}
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onclick="window.__copyText('${safeHandle}', 'Copied ${item.title}: ${safeHandle}')"
+                    title="Copy ${item.title} handle"
+                    class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-500/15 hover:text-indigo-600 dark:hover:text-indigo-400 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70 transition-colors"
+                    aria-label="Copy ${item.title} handle"
+                  >
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                  ${externalButton}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      /**
+       * Render Hobbies & Interests Inside Their Bento Cards
+       */
+      function renderHobbyInterestCards() {
+        const hobbiesEl = document.getElementById("hobbies-list");
+        if (hobbiesEl) {
+          hobbiesEl.innerHTML = PROFILE_CONFIG.hobbies
+            .map(
+              (h) => `
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
+                  <i data-lucide="${h.icon}" class="w-4 h-4 ${h.color} shrink-0"></i>
+                  <span>${h.name}</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${h.note}</p>
+              </div>
+            `
+            )
+            .join("");
+        }
+
+        const interestsEl = document.getElementById("interests-list");
+        if (interestsEl) {
+          interestsEl.innerHTML = PROFILE_CONFIG.interests
+            .map(
+              (item) => `
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
+                  <i data-lucide="${item.icon}" class="w-4 h-4 ${item.color} shrink-0"></i>
+                  <span>${item.name}</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${item.note}</p>
+              </div>
+            `
+            )
+            .join("");
+        }
+      }
+
+      /**
+       * Calculate Exact Age & Days Until Next Birthday (12th February)
+       */
+      function updateAgeAndBirthday() {
+        const now = new Date();
+        const birthYear = 2007;
+        const birthMonth = 1; // February (0-indexed)
+        const birthDay = 12;
+
+        let age = now.getFullYear() - birthYear;
+        const hasHadBirthdayThisYear =
+          now.getMonth() > birthMonth ||
+          (now.getMonth() === birthMonth && now.getDate() >= birthDay);
+
+        if (!hasHadBirthdayThisYear) {
+          age -= 1;
+        }
+
+        const ageBadge = document.getElementById("age-badge");
+        if (ageBadge) ageBadge.textContent = `${age} Yrs Old`;
+
+        let nextBdayYear = now.getFullYear();
+        if (hasHadBirthdayThisYear && !(now.getMonth() === birthMonth && now.getDate() === birthDay)) {
+          nextBdayYear += 1;
+        }
+
+        const nextBday = new Date(nextBdayYear, birthMonth, birthDay);
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((nextBday - todayMidnight) / (1000 * 60 * 60 * 24));
+
+        const countdownEl = document.getElementById("birthday-countdown");
+        if (countdownEl) {
+          if (diffDays === 0) {
+            countdownEl.textContent = "Today! (Feb 12)";
+          } else {
+            countdownEl.textContent = `In ${diffDays} day${diffDays === 1 ? "" : "s"}`;
+          }
+        }
+      }
+
+      /**
+       * Live Bangladesh Standard Time (BST / UTC+6) Clock for Rajshahi
+       */
+      function updateBSTClock() {
+        const clockEl = document.getElementById("live-bst-clock");
+        if (!clockEl) return;
+        try {
+          const formatted = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Dhaka",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          }).format(new Date());
+          clockEl.textContent = `${formatted} BST`;
+        } catch (err) {
+          clockEl.textContent = "Rajshahi, BD";
+        }
+      }
+
+      /**
+       * Safe Clipboard Copy + Toast Feedback
+       */
+      function copyToClipboard(text, message = "Copied to clipboard!") {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast(message);
+        } catch (err) {
+          showToast("Could not copy automatically");
+        }
+        document.body.removeChild(temp);
+      }
+
+      window.__copyText = copyToClipboard;
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toast-message");
+        toastMsg.textContent = msg;
+        toast.classList.remove("translate-y-20", "opacity-0");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.add("translate-y-20", "opacity-0");
+        }, 2500);
+      }
+
+      /**
+       * Theme Switcher
+       */
+      function applyTheme(mode) {
+        const label = document.getElementById("theme-label");
+        if (mode === "dark") {
+          htmlEl.classList.add("dark");
+          if (label) label.textContent = "Dark";
+        } else {
+          htmlEl.classList.remove("dark");
+          if (label) label.textContent = "Light";
+        }
+        localStorage.setItem("dripto-theme", mode);
+      }
+
+      /**
+       * 3D Subtle Tilt Effect on Hero Card
+       */
+      function initHeroTilt() {
+        const card = document.getElementById("hero-tilt-card");
+        if (!card) return;
+
+        card.addEventListener("mousemove", (e) => {
+          if (window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -3.5;
+          const rotateY = ((x - centerX) / centerX) * 3.5;
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+      }
+
+      /**
+       * Cursor Spotlight Glow Across Cards
+       */
+      function initSpotlightCards() {
+        document.addEventListener("mousemove", (e) => {
+          document.querySelectorAll(".spotlight-card").forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty("--mouse-x", `${x}px`);
+            card.style.setProperty("--mouse-y", `${y}px`);
+          });
+        });
+      }
+
+      /**
+       * Lightweight Interactive Particle Mesh Canvas
+       */
+      function initParticleBackground() {
+        const canvas = document.getElementById("particle-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let width, height, particles;
+        const mouse = { x: null, y: null };
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+          const count = Math.min(50, Math.floor((width * height) / 23000));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42,
+            vy: (Math.random() - 0.5) * 0.42,
+            r: Math.random() * 1.8 + 0.8,
+          }));
+        }
+
+        window.addEventListener("resize", resize);
+        window.addEventListener("mousemove", (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        });
+
+        resize();
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          const isDark = htmlEl.classList.contains("dark");
+          const dotColor = isDark ? "rgba(129, 140, 248, 0.45)" : "rgba(79, 70, 229, 0.25)";
+          const lineColor = isDark ? "rgba(99, 102, 241, 0.12)" : "rgba(79, 70, 229, 0.08)";
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = dotColor;
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+              if (dist < 130) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = lineColor;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+
+            if (mouse.x !== null) {
+              const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+              if (mDist < 145) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = isDark ? "rgba(34, 211, 238, 0.22)" : "rgba(79, 70, 229, 0.18)";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(draw);
+        }
+
+        draw();
+      }
+
+      /**
+       * Bind UI Buttons & Bento Filter Tabs
+       */
+      function bindEvents() {
+        document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+          const nextMode = htmlEl.classList.contains("dark") ? "light" : "dark";
+          applyTheme(nextMode);
+          showToast(nextMode === "dark" ? "Dark mode enabled" : "Light mode enabled");
+        });
+
+        document.getElementById("copy-alias-btn").addEventListener("click", () => {
+          copyToClipboard(PROFILE_CONFIG.primaryHandle, `Copied ${PROFILE_CONFIG.primaryHandle}!`);
+        });
+
+        document.getElementById("share-profile-btn").addEventListener("click", () => {
+          copyToClipboard(window.location.href, "Profile URL copied!");
+        });
+
+        // Bento Category Filter Tabs
+        const tabs = document.querySelectorAll(".bento-tab");
+        const cards = document.querySelectorAll(".bento-card");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const filter = tab.getAttribute("data-filter");
+
+            tabs.forEach((t) => {
+              t.classList.remove("active", "bg-white", "dark:bg-indigo-600", "text-slate-900", "dark:text-white", "shadow-sm");
+              t.classList.add("text-slate-600", "dark:text-slate-400");
+            });
+
+            tab.classList.add("active", "bg-white", "dark:bg-indigo-600", "text-slate-900", "dark:text-white", "shadow-sm");
+            tab.classList.remove("text-slate-600", "dark:text-slate-400");
+
+            cards.forEach((card) => {
+              const cat = card.getAttribute("data-category");
+              if (filter === "all" || cat === filter) {
+                card.classList.remove("hidden");
+                card.classList.add("animate-fade-in-up");
+              } else {
+                card.classList.add("hidden");
+                card.classList.remove("animate-fade-in-up");
+              }
+            });
+          });
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
